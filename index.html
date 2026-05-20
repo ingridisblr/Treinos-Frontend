@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Treinos</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Registro de Treinos</h1>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <h2 id="form-titulo">Novo Treino</h2>
+      <form id="form-treino">
+        <input type="hidden" id="treino-id" />
+
+        <label for="tipo">Tipo</label>
+        <select id="tipo" required>
+          <option value="">Selecione...</option>
+          <option value="Musculação">Musculação</option>
+          <option value="Corrida">Corrida</option>
+          <option value="Natação">Natação</option>
+          <option value="Ciclismo">Ciclismo</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Funcional">Funcional</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <label for="duracao">Duração (minutos)</label>
+        <input type="number" id="duracao" min="1" required placeholder="Ex: 60" />
+
+        <label for="calorias">Calorias</label>
+        <input type="number" id="calorias" min="0" placeholder="Ex: 300" />
+
+        <label for="data">Data</label>
+        <input type="date" id="data" />
+
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" rows="3" placeholder="Opcional..."></textarea>
+
+        <div class="form-buttons">
+          <button type="submit" id="btn-salvar">Salvar</button>
+          <button type="button" id="btn-cancelar" class="hidden">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lista-section">
+      <h2>Treinos Registrados</h2>
+      <div id="lista-treinos">
+        <p class="vazio">Nenhum treino registrado ainda.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js');
+    }
+  </script>
+</body>
+</html>
